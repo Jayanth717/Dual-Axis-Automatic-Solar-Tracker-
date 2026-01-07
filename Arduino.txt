@@ -1,0 +1,102 @@
+#include <LiquidCrystal.h>
+#include <Servo.h>
+
+// LCD pins: (rs, en, d4, d5, d6, d7)
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+Servo servoUpDown;     // vertical servo
+Servo servoLeftRight;  // horizontal servo
+
+// Servo pins
+const int SERVO_UPDOWN_PIN = 9;
+const int SERVO_LEFTRIGHT_PIN = 10;
+
+// LDR analog pins (adjust if your wiring differs)
+const int LDR_TOP_PIN    = A0;
+const int LDR_BOTTOM_PIN = A1;
+const int LDR_LEFT_PIN   = A3;
+const int LDR_RIGHT_PIN  = A4;
+
+// Servo limits (protect your servos/mechanism)
+const int SERVO_MIN = 0;
+const int SERVO_MAX = 180;
+
+// Sensitivity threshold (prevents jitter)
+const int THRESHOLD = 20;
+
+// Function prototypes
+void UpDown(int avgT, int avgB);
+void LeftRight(int avgL, int avgR);
+
+void setup() {
+  lcd.begin(16, 2);
+  lcd.print("servo1");
+  lcd.setCursor(0, 1);
+  lcd.print("servo2");
+
+  servoUpDown.attach(SERVO_UPDOWN_PIN);
+  servoLeftRight.attach(SERVO_LEFTRIGHT_PIN);
+
+  servoUpDown.write(90);
+  servoLeftRight.write(90);
+
+  delay(500);
+}
+
+void loop() {
+  int sensorTop    = analogRead(LDR_TOP_PIN);
+  int sensorBottom = analogRead(LDR_BOTTOM_PIN);
+  int sensorLeft   = analogRead(LDR_LEFT_PIN);
+  int sensorRight  = analogRead(LDR_RIGHT_PIN);
+
+  // Averages for comparing light intensity
+  int avgT = (sensorTop + sensorBottom) / 2;
+  int avgB = (sensorLeft + sensorRight) / 2;
+
+  int avgL = (sensorTop + sensorLeft) / 2;
+  int avgR = (sensorBottom + sensorRight) / 2;
+
+  // Vertical adjustment (Up/Down)
+  if (abs(avgT - avgB) > THRESHOLD) {
+    UpDown(avgT, avgB);
+  }
+
+  // Horizontal adjustment (Left/Right)
+  if (abs(avgL - avgR) > THRESHOLD) {
+    LeftRight(avgL, avgR);
+  }
+
+  delay(10);
+}
+
+void UpDown(int avgT, int avgB) {
+  int pos1 = servoUpDown.read();
+
+  // If bottom is brighter, tilt down; else tilt up
+  if (avgT < avgB) pos1--;
+  else             pos1++;
+
+  pos1 = constrain(pos1, SERVO_MIN, SERVO_MAX);
+  servoUpDown.write(pos1);
+
+  lcd.setCursor(12, 0);
+  lcd.print("    ");
+  lcd.setCursor(12, 0);
+  lcd.print(pos1);
+}
+
+void LeftRight(int avgL, int avgR) {
+  int pos2 = servoLeftRight.read();
+
+  // If right side is brighter, move right; else move left
+  if (avgL < avgR) pos2--;
+  else             pos2++;
+
+  pos2 = constrain(pos2, SERVO_MIN, SERVO_MAX);
+  servoLeftRight.write(pos2);
+
+  lcd.setCursor(12, 1);
+  lcd.print("    ");
+  lcd.setCursor(12, 1);
+  lcd.print(pos2);
+}
