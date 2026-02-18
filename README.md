@@ -18,135 +18,135 @@ Static solar panels receive maximum sunlight only for a limited duration each da
 
 The challenge is to:
 
-Continuously track the sun’s position
+- Continuously track the sun’s position
 
-Adjust panel orientation in real time
+- Adjust panel orientation in real time
 
-Improve voltage, power, and overall efficiency
+- Improve voltage, power, and overall efficiency
 
 ### Solution Summary
 
 The proposed system is a dual-axis solar tracker that:
 
-Uses LDR (Light Dependent Resistor) sensors to detect light intensity
+- Uses LDR (Light Dependent Resistor) sensors to detect light intensity
 
-Processes sensor feedback using Arduino
+- Processes sensor feedback using Arduino
 
-Controls two servo motors to rotate the panel along:
+- Controls two servo motors to rotate the panel along:
 
-Vertical axis (tilt)
+- Vertical axis (tilt)
 
-Horizontal axis (azimuth)
+- Horizontal axis (azimuth)
 
-Maintains optimal panel alignment with the sun throughout the day
+- Maintains optimal panel alignment with the sun throughout the day
 
 ### System Architecture
 
 ### Hardware Components
 
-Arduino microcontroller
+- Arduino microcontroller
 
-LDR sensors arranged for directional sensing
+- LDR sensors arranged for directional sensing
 
-Servo motors for dual-axis movement
+- Servo motors for dual-axis movement
 
-PV panel
+- PV panel
 
-Mechanical mounting structure
+- Mechanical mounting structure
 
 ### Software & Tools
 
-Arduino IDE (control logic)
+- Arduino IDE (control logic)
 
-AutoCAD (mechanical design)
+- AutoCAD (mechanical design)
 
-TinkerCAD & Proteus (simulation)
+- TinkerCAD & Proteus (simulation)
 
-Excel PLX-DAQ (data acquisition and analysis)
+- Excel PLX-DAQ (data acquisition and analysis)
 
 ### Working Principle
 
-LDR resistance varies with light intensity
+- LDR resistance varies with light intensity
 
-A voltage divider circuit converts light variation into voltage signals
+- A voltage divider circuit converts light variation into voltage signals
 
-Arduino continuously compares sensor readings
+- Arduino continuously compares sensor readings
 
-The system rotates the panel toward the direction of maximum light intensity
+- The system rotates the panel toward the direction of maximum light intensity
 
-The panel remains aligned until a new change in sunlight direction is detected
+- The panel remains aligned until a new change in sunlight direction is detected
 
-This closed-loop feedback mechanism ensures optimal solar tracking.
+- This closed-loop feedback mechanism ensures optimal solar tracking.
 
 ### Methodology
 
-Sensor data acquisition using LDRs
+- Sensor data acquisition using LDRs
 
-Signal processing and comparison in Arduino
+- Signal processing and comparison in Arduino
 
-Servo motor actuation for dual-axis alignment
+- Servo motor actuation for dual-axis alignment
 
-Continuous feedback and adjustment
+- Continuous feedback and adjustment
 
-Performance comparison with static solar panel
+- Performance comparison with static solar panel
 
 ### Results & Discussion
 
 ### Data was collected using:
 
-Manual measurements
+- Manual measurements
 
-Experimental setup with Excel PLX-DAQ
+- Experimental setup with Excel PLX-DAQ
 
 ### Parameters analyzed:
 
-Voltage
+- Voltage
 
-Current
+- Current
 
-Power
+- Power
 
-Efficiency
+- Efficiency
 
 The dual-axis tracking system consistently outperformed the static system, demonstrating higher power output and improved efficiency throughout the day.
 
 ### Repository Contents
 
-Arduino/ – Source code for sensor reading and servo control
+- Arduino/ – Source code for sensor reading and servo control
 
-CAD Design/ – AutoCAD models of the tracker structure
+- CAD Design/ – AutoCAD models of the tracker structure
 
-Prototype/ – Physical build and assembly images
+- Prototype/ – Physical build and assembly images
 
-Screenshots/ – Circuit simulations, graphs, and experimental results
+- Screenshots/ – Circuit simulations, graphs, and experimental results
 
-Project_Final Presentation.pptx – Final project presentation
+- Project_Final Presentation.pptx – Final project presentation
 
 ### Technologies Used
 
-Arduino / Embedded C
+- Arduino / Embedded C
 
-Servo Motors
+- Servo Motors
 
-LDR Sensors
+- LDR Sensors
 
-AutoCAD
+- AutoCAD
 
-TinkerCAD
+- TinkerCAD
 
-Proteus
+- Proteus
 
-Excel PLX-DAQ
+- Excel PLX-DAQ
 
 ### Future Enhancements
 
-Integration of GPS-based solar tracking
+- Integration of GPS-based solar tracking
 
-Replacement of LDRs with sun position algorithms
+- Replacement of LDRs with sun position algorithms
 
-IoT-based monitoring and remote data logging
+- IoT-based monitoring and remote data logging
 
-Improved mechanical stability for outdoor deployment
+- Improved mechanical stability for outdoor deployment
 
 ### Author 
 
